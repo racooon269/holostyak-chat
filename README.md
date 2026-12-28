@@ -2,7 +2,7 @@
 
 Персональный подарок Сергею Холостякову от Максима, Юги и Влады. Программа объединяет открытые чаты YouTube, Twitch и VK Видео Live. Сборка для Windows 10 и 11 x64. Стримеру нужны EXE и современный браузер. Программа работает на одном компьютере, не требует облачной базы, Firebase, учётной записи или ключей площадок.
 
-**HODMAN Studio** · Windows 10 и 11 x64 · Go · OBS
+**AI Racoon** · Windows 10 и 11 x64 · Go · OBS
 
 **[Скачать ZIP с установщиком и открыткой](https://github.com/racooon269/holostyak-chat/releases/download/v1.0.1/HolostyakChat-1.0.1-Gift.zip)** · **[Переносной EXE](https://github.com/racooon269/holostyak-chat/releases/download/v1.0.1/HolostyakChat.exe)**
 
