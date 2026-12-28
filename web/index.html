@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Холостяк. Чат</title>
+  <link rel="icon" href="/badge.svg">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/gift.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="icon mobile" id="drawer" data-i="sliders" title="Источники"></button>
+  <div class="brand"><img src="/badge.svg" alt="" width="34" height="34"><strong>Холостяк<span>.</span> Чат</strong></div>
+  <span class="release">1.0.1</span>
+  <span class="spacer"></span>
+  <button class="icon" id="giftButton" title="Открытка для Сергея" data-i="gift"></button>
+  <button class="button secondary" id="goObs"><span data-i="obs"></span><span class="wide">Оверлей </span>OBS</button>
+  <button class="icon" id="help" data-i="help" title="Как пользоваться"></button>
+  <div class="divider"></div>
+  <button class="icon power" id="quit" data-i="power" title="Завершить работу"></button>
+</header>
+<div id="socketNote" role="status" hidden></div>
+<main>
+ <div class="curtain" id="curtain" hidden></div>
+ <aside id="sources" aria-label="Источники">
+  <div class="asideTitle"><h2>Источники</h2><span id="connected" class="count">0 из 3</span><button id="closeSources" class="mobile icon" data-i="close" title="Закрыть"></button></div>
+  <form id="form" autocomplete="off">
+    <div id="rows"></div>
+    <div id="formError" hidden role="alert"></div>
+    <button class="button primary connect" id="connect" type="submit" disabled><span data-i="plug"></span>Подключить мои каналы</button>
+    <button type="button" class="link sourceAction" id="connectMore" hidden>Подключить остальные</button>
+    <label class="remember"><input id="remember" type="checkbox" checked><span>Сохранять мои каналы</span><span id="rememberTip" title="Имена каналов Сергея уже заполнены. После подключения запоминаются только имена каналов и ID видео в этом браузере." data-i="info"></span></label>
+    <button type="button" class="link sourceAction" id="restoreProfile" hidden><span data-i="retry"></span>Вернуть каналы Сергея</button>
+  </form>
+  <div class="spacer"></div>
+  <button class="health" id="health"><span class="healthMark" data-i="pulse"></span><span class="healthCopy"><b>Состояние связи</b><small id="healthInfo">Нет подключений</small></span><span data-i="chevron"></span></button>
+ </aside>
+ <section class="feed" aria-label="Лента">
+  <div class="feedtop">
+   <button id="unfocus" class="icon" data-i="minimise" title="Вернуть панель (Esc)" hidden></button>
+   <div class="filterwrap">
+    <button class="filter" id="filter" aria-expanded="false" aria-controls="menu"><span id="filterName">Общий чат</span><span data-i="down"></span></button>
+    <div id="menu" class="menu" hidden></div>
+   </div>
+   <span id="demoLabel" class="tag" hidden>Демо</span>
+   <div class="spacer"></div>
+   <div class="fontPair">
+    <button class="icon" id="smaller" title="Уменьшить текст">А<span>−</span></button>
+    <button class="icon" id="larger" title="Увеличить текст">А<span>+</span></button>
+   </div>
+   <div class="divider"></div>
+   <button class="icon" id="pause" data-i="pause" aria-pressed="false" title="Приостановить прокрутку (пробел)"></button>
+   <button class="icon" id="focus" data-i="expand" title="Только лента (F)"></button>
+  </div>
+  <div id="offlineStrip" hidden><span data-i="warning"></span><span id="offlineText"></span><button id="offlineDetails">Подробнее</button></div>
+  <div class="stage">
+    <div class="empty" id="empty">
+     <div id="giftStage" class="postcard" hidden></div>
+     <img class="art" src="/landscape.svg" alt="">
+     <h1 id="emptyTitle">Каналы готовы</h1>
+     <p id="emptyText">Нажмите «Подключить мои каналы», чтобы открыть общий чат.</p>
+     <div class="emptybuttons">
+       <button class="button primary mobile" id="quickStart" disabled>Подключить мои каналы</button>
+       <button class="button secondary mobile" id="mobileSources">Изменить каналы</button>
+       <button class="button secondary" id="demo"><span data-i="play"></span>Посмотреть демо</button>
+       <button class="icon" id="replay" data-i="retry" title="Повторить анимацию" hidden></button>
+       <button class="button secondary" id="showAll" hidden>Показать все</button>
+     </div>
+    </div>
+    <div class="scroll" tabindex="0" aria-label="Сообщения" id="scroll" hidden>
+      <div id="lines" role="log" aria-live="off"></div>
+    </div>
+    <button id="jump" class="button primary jump" hidden><span data-i="arrowDown"></span><span id="jumpText">К новым сообщениям</span></button>
+  </div>
+  <footer>
+    <span id="totals">0 сообщений</span>
+    <button id="endDemo" class="link" hidden>Выйти из демо</button>
+    <div class="spacer"></div>
+    <button id="autoscroll" class="link auto" aria-pressed="true"><span data-i="autoscroll"></span><span id="autoText">Автопрокрутка</span></button>
+  </footer>
+ </section>
+</main>
+<dialog id="obs" aria-labelledby="obsTitle">
+  <div class="dialogHead"><span class="dialogIcon" data-i="obs"></span><h2 id="obsTitle">Оверлей OBS</h2><span class="spacer"></span><button data-close class="icon" data-i="close" title="Закрыть"></button></div>
+  <section class="dialogContent obsSplit">
+   <div class="previewcol">
+    <div id="preview" class="preview"><div class="overlay-list" id="exampleOverlay"></div></div>
+    <p class="caption">Пример на фоне игры. В самом оверлее фон прозрачный.</p>
+   </div>
+   <div class="obsSettings">
+     <label class="selectLabel">Сообщения в эфире<select id="obsScope"><option value="twitch">Только Twitch</option><option value="youtube">Только YouTube</option><option value="vk">Только VK Видео Live</option><option value="all">Все площадки</option></select></label>
+     <p id="scopeNote" class="caption"></p>
+     <div id="sliders"></div>
+     <label class="selectLabel">Скрывать сообщения<select id="fade"><option value="0">Не скрывать</option><option value="10">Через 10 секунд</option><option value="20">Через 20 секунд</option><option value="30">Через 30 секунд</option><option value="60">Через минуту</option><option value="120">Через 2 минуты</option></select></label>
+   </div>
+  </section>
+  <section class="obsLink">
+    <label for="address">Адрес источника «Браузер»</label>
+    <div class="copybar"><input id="address" readonly spellcheck="false"><button id="copy" class="button primary"><span data-i="copy"></span>Копировать</button><a id="openObs" class="icon" target="_blank" rel="noopener noreferrer" title="Открыть выбранный оверлей" aria-label="Открыть выбранный оверлей" data-i="open"></a></div>
+    <p class="caption">В OBS добавьте «Браузер», вставьте адрес и задайте 460 × 720. При смене площадки замените адрес в OBS. Демо и диагностика видны только здесь.</p>
+  </section>
+</dialog>
+<dialog id="diagnostics" aria-labelledby="diagTitle">
+  <div class="dialogHead"><span class="dialogIcon" data-i="pulse"></span><h2 id="diagTitle">Состояние связи</h2><span class="spacer"></span><button data-close class="icon" data-i="close" title="Закрыть"></button></div>
+  <section class="dialogContent"><p class="explainer">«Связь» показывает последний ответ сервера чата. «Сообщение» — когда пришла последняя реплика. Чат может работать и без активного эфира.</p><div id="diagChannels"></div><p class="caption" id="footMemory"></p></section>
+</dialog>
+<dialog id="info" aria-labelledby="helpTitle">
+ <div class="dialogHead"><span data-i="help" class="dialogIcon"></span><h2 id="helpTitle">Как пользоваться</h2><span class="spacer"></span><button data-close class="icon" data-i="close" title="Закрыть"></button></div>
+ <section class="dialogContent textPage">
+   <h3>1. Подключите чаты</h3>
+   <p>Каналы Сергея уже заполнены. Нажмите «Подключить мои каналы» или стрелку рядом с нужной площадкой. Для YouTube можно вставить ссылку на конкретный эфир. Не вводите ключи трансляции и пароли.</p>
+   <p>«Сохранять мои каналы» включено по умолчанию. При первом запуске уже указаны три канала Сергея. Изменения запоминаются в этом браузере после подключения. Если снять галочку, при следующем запуске снова появятся исходные каналы. Кнопка «Вернуть каналы Сергея» восстанавливает их сразу.</p>
+   <h3>2. Читайте во время игры</h3>
+   <p>Клавиша <kbd>F</kbd> оставит только ленту. <kbd>Пробел</kbd> ставит прокрутку на паузу. Сбор продолжается. <kbd>Esc</kbd> вернёт панель. В меню «Общий чат» есть фильтр площадок.</p>
+   <h3>3. Настройте OBS</h3>
+   <p>Скопируйте адрес в разделе «Оверлей OBS». Для одновременного вещания на Twitch оставьте «Только Twitch». Окно стримера всегда настраивается отдельно.</p>
+   <h3>Как завершить работу</h3>
+   <p>При закрытии окна сбор продолжается. Открыть ленту снова можно через оранжевый значок рядом с часами или повторным запуском. Для выхода нажмите кнопку питания вверху справа.</p>
+   <p class="caption">Холостяк. Чат · <span id="appVersion"></span> · Только чтение<br>При ручном подключении площадка видит IP выхода и выбранный канал. Вход в аккаунт не требуется. Гостевой доступ может измениться.</p>
+   <a href="/licenses" target="_blank" rel="noopener noreferrer" class="link">Лицензии компонентов</a>
+ </section>
+</dialog>
+<dialog id="cardDialog" aria-label="Открытка для Сергея">
+ <button data-close class="icon" data-i="close" title="Закрыть"></button>
+ <div id="cardStage" class="postcard"></div>
+ <button class="button secondary" id="cardReplay"><span data-i="retry"></span>Ещё раз</button>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+ <section class="dialogContent"><h2 id="confirmTitle">Завершить работу?</h2><p>Все подключения остановятся. Оверлей в OBS погаснет, а сообщения из памяти не сохранятся.</p><div class="actions"><button data-close class="button secondary">Отмена</button><button class="button primary" id="exit">Завершить</button></div></section>
+</dialog>
+<div id="toast" hidden role="status"></div>
+</body></html>

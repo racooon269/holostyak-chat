@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Сергею · Холостяк. Чат 1.0</title>
+<link rel="icon" href="@@badge@@">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#101216;--line:#2e3139;--cream:#fff5e9;--orange:#ff9a5c}
+body{margin:0;background:var(--base);color:#e7e9ef;font:16px/1.53 "Segoe UI Variable Text","Segoe UI",sans-serif;letter-spacing:-.012em}
+main{width:min(920px,92%);margin:0 auto}
+header,footer,.logo,.sign{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:14px}
+header{height:77px;border-bottom:1px solid var(--line)}
+.logo{gap:11px;font-size:21px;font-weight:720;letter-spacing:-.045em;line-height:1;color:#fff;white-space:nowrap}
+.logo img{width:34px;height:34px}.logo b{color:var(--orange)}
+.version{font-size:13px;font-weight:510;color:#b9bdc8;letter-spacing:.01em}
+header .version strong{display:inline-block;padding:3px 8px;color:#ffb081;background:#fc7f3112;border:1px solid #fc7f3138;border-radius:6px;margin-left:12px}
+.hero{text-align:center;padding:clamp(12px,2.4vh,24px) 0 34px}
+.scene{width:min(100%,660px);aspect-ratio:640/294;margin:0 auto;position:relative}
+.scene::before{content:"";position:absolute;inset:8% 0 0;background:center 66%/contain no-repeat url("@@landscape@@")}
+.actors{display:block;width:100%;height:auto;position:relative}
+h1,h2,h3,p{margin:0}
+h1,h2{color:var(--cream);font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;line-height:1.13}
+h1{font-size:clamp(28px,4.6vw,48px);font-weight:725;letter-spacing:-.054em;text-wrap:balance;margin:0 6px}
+.hero p{font-size:clamp(16px,1.8vw,20px);color:#ccd0d9;text-wrap:balance;max-width:670px;margin:12px auto 0}
+.sign{justify-content:center;gap:15px;margin-top:16px;font-weight:660;font-size:17px;color:#ffad75}
+.sign::before,.sign::after{content:"";width:32px;height:1px;background:#a7643f}
+h2{font-size:26px;letter-spacing:-.04em}
+h3{font-size:17px;font-weight:660;color:#f6f7fc;letter-spacing:-.02em}
+.guide{border-top:1px solid var(--line);padding:26px 0}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 12px;gap:26px}
+li{min-width:0}
+li+li{border-left:1px solid var(--line);padding-left:26px}
+.num{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.09em;color:var(--orange);display:block;margin-bottom:5px}
+li p,details p{font-size:15px;color:#bdc1cd;margin-top:6px;max-width:78ch}
+b{color:#f4f4f5;font-weight:620}
+code,kbd{font-family:"Cascadia Mono",Consolas,monospace;font-size:.95em;color:#ffe0c5;overflow-wrap:anywhere}
+kbd{display:inline-block;padding:0 6px;border:1px solid #494950;background:#21242b;border-radius:4px}
+.safety{font-size:14px;line-height:1.55;border-left:2px solid #df8347;background:#f8813310;padding:13px 15px;color:#e0cabc;margin-top:24px}
+.safety b{color:#ffcb9f}
+details{border-top:1px solid var(--line)}
+details[open]{padding-bottom:22px}
+details[open] summary{color:#ffb181;padding-bottom:7px}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 0;cursor:pointer;font-size:17px;font-weight:610}
+summary::-webkit-details-marker{display:none}
+summary:after{font-size:23px;line-height:1;content:"+";font-weight:400;color:var(--orange)}
+details[open] summary:after{content:"−"}
+summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+footer{padding:21px 0 33px;border-top:1px solid var(--line);font-size:13px;color:#969ca9;flex-wrap:wrap}
+@media(max-width:770px){
+ ol{display:block;margin-top:18px}
+ li+li{border:none;margin-top:18px}li{padding-left:34px;position:relative}
+ .num{position:absolute;left:0;top:4px}
+ header{height:63px}.logo{font-size:18px;gap:7px}.logo img{width:28px;height:28px}
+ .hero{padding:20px 0 25px}.hero p{margin:12px auto 0}.sign{font-size:15px}
+ footer{gap:5px}
+}
+@media(max-width:460px){header .system{display:none}header .version strong{margin:0}.sign{gap:9px}.hero{padding-top:27px}.hero h1{margin-top:7px}.guide{padding:21px 0}main{width:90%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo"><img alt="" src="@@badge@@"><span>Холостяк<b>.</b> Чат</span></div>
+ <div class="version"><span class="system">Windows 10 / 11 · x64</span><strong>1.0.1</strong></div>
+</header>
+<section class="hero">
+ <div class="scene"><img class="actors" width="640" height="294" src="@@gift@@" alt="Влада, Юга и Максим прыгают на фоне заката"></div>
+ <h1>Сергей, спасибо за стримы!</h1>
+ <p>Пусть в Черноруси всегда будут патроны, а в чате — свои.</p>
+ <div class="sign">Максим, Юга и Влада</div>
+</section>
+<section class="guide">
+ <h2>Как запустить чат</h2>
+ <ol>
+  <li><span class="num">01</span><h3>Распакуй архив</h3><p>В распакованной папке открой <code>HolostyakChat-1.0.1-win64.msi</code> и нажми <b>«Установить»</b> или <b>«Обновить»</b>.</p></li>
+  <li><span class="num">02</span><h3>Запусти чат</h3><p>На рабочем столе появится ярлык <b>«Холостяк. Чат»</b>. Пока нет эфира, загляни в демо. Его видишь только ты.</p></li>
+  <li><span class="num">03</span><h3>Подключи каналы</h3><p>Нажми <b>«Подключить мои каналы»</b>. Твои YouTube, Twitch и VK Видео Live уже сохранены. Вводить ID и пароли не нужно.</p></li>
+ </ol>
+ <p class="safety">У этой личной сборки для Windows 10 и 11 x64 нет цифровой подписи. Если Windows предупредит о неизвестном издателе, сверь контрольную сумму файла с Максимом до запуска. Защиту отключать не нужно.</p>
+</section>
+<details>
+ <summary>Как добавить чат в OBS</summary>
+ <p>Нажми <b>«Оверлей OBS»</b>, выбери площадку и скопируй адрес. В OBS добавь источник <b>«Браузер»</b>, вставь адрес и задай размер 460 × 720. Поле «Локальный файл» оставь выключенным.</p>
+ <p>При одновременной трансляции на Twitch оставь <b>«Только Twitch»</b> для его эфира. В твоём окне по-прежнему видны три чата. При смене площадки заново скопируй адрес в OBS. Размер текста и время показа меняются сразу.</p>
+ <p>В эфир выходят только реплики выбранных площадок. Служебные статусы, открытка и демо остаются в окне чата. Пока сообщений нет, источник прозрачный.</p>
+</details>
+<details>
+ <summary>Как читать во время игры</summary>
+ <p>Когда активно окно чата, <kbd>F</kbd> оставит только ленту. <kbd>Esc</kbd> вернёт панели, а <kbd>Пробел</kbd> приостановит прокрутку. Сбор продолжится. Кнопки <b>А−</b> и <b>А+</b> меняют размер текста только для тебя.</p>
+ <p>Для одного чата нажми стрелку возле нужного канала. Галочка «Сохранять мои каналы» уже стоит. Если поменяешь канал и подключишься, браузер запомнит новый ID. Кнопка «Вернуть каналы Сергея» восстановит исходные поля. Подключение включается по кнопке.</p>
+ <p>Открытка показывается при первом запуске в этом браузере. Чтобы повторить прыжок, нажми значок подарка наверху.</p>
+</details>
+<details>
+ <summary>Что делать, если чат замолчал</summary>
+ <p>Открой <b>«Состояние связи»</b>. «Связь» показывает последний ответ площадки, а «Сообщение» — последнюю реплику. Зелёная точка означает подключение к чату. Сам эфир может ещё не начаться.</p>
+ <p>Каждая площадка переподключается отдельно. При необходимости нажми круглую стрелку у нужной площадки. Если YouTube не нашёл эфир по имени, вставь прямую ссылку на текущую трансляцию. Перед следующим эфиром верни <b>@Xo1ostyak</b>. Для Twitch и VK используется <b>xo1ostyak</b>.</p>
+ <p>Гостевой доступ к открытым чатам зависит от площадок. За время обрыва часть сообщений может потеряться. YouTube и VK иногда позволяют догрузить недавние реплики. У гостевого чата Twitch такой истории нет.</p>
+</details>
+<details>
+ <summary>Как закрыть программу и что остаётся на компьютере</summary>
+ <p>Крестик закрывает только окно. Чат продолжает работать для OBS. Открой его снова через значок с огнём рядом с часами или ярлык. Кнопка питания в чате завершит программу после подтверждения. Автозапуска нет.</p>
+ <p>Чат работает на этом компьютере. Нужен современный браузер, например Chrome или Edge. В памяти хранятся последние 300 сообщений, журнал чата на диск не записывается. Настройки оформления и отметка о просмотре открытки остаются в браузере.</p>
+ <p>После ручного подключения площадки видят IP выхода, время запроса и выбранный канал. Чат только читает сообщения. Он не отправляет видео, пароли или реплики от твоего имени. Не открывай порт 17846 во внешнюю сеть.</p>
+</details>
+<footer><span>Холостяк. Чат · 1.0.1</span><span>Открытка и инструкция работают без интернета.</span></footer>
+</main>
+</body></html>

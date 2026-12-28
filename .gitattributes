@@ -1,0 +1,5 @@
+# Keep embedded assets identical between Windows and Unix checkouts.
+* -text
+*.png binary
+*.ico binary
+*.syso binary
